@@ -72,6 +72,7 @@ Also, you can use the following values for the *min_version* and *max_version*:
 A service dependency represents a service that has or will have NAME installed, with the manifest endpoint exposed.
 
 These dependencies have the following properties:
+
 |Property Name     |Allowed Values                                          |Is Required|
 |----------------  |------------------------------------------------------- |---------- |
 |min_version       |<ul><li>X</li><li>*X.Y*</li><li>*X.Y.Z*</li></ul>           |YES        |
