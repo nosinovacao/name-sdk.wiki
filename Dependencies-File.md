@@ -162,7 +162,6 @@ The *connection_string* value can be a string with the connection string. This s
 ## Example
 ```json
 {
-  "$schema": "http://herms.cloudapp.net/schemas/name.dependencies.v1.jschema",
   "infrastructure_dependencies": [
     {
       "oneOf": [
@@ -207,17 +206,18 @@ The *connection_string* value can be a string with the connection string. This s
       "max_version": "3.2",
       "connection_string": {
         "locator": "JSONPath",
-        
+        "file": "appSettings.json",
+        "expression": "$.ConnectionStrings.RecEngine"
       }
     },
     {
-      "name": "KMS",
+      "name": "Logins Management",
       "min_version": "1.1.0",
       "max_version": "1.1.0",
       "connection_string": {
         "locator": "VSSettingsFile",
-        "section": "nPVR.Services.KMSManager.Properties.Settings",
-        "key": "KMSv2_URL"
+        "section": "SampleApp.Properties.Settings",
+        "key": "LoginsManagementUrl"
       }
     },
     {
@@ -228,12 +228,6 @@ The *connection_string* value can be a string with the connection string. This s
         "locator": "AppSettings",
         "key": "CatalogRESTEndpoint"
       }
-    },
-    {
-      "name": "Test EndPoint",
-      "min_version": "1",
-      "max_version": "*",
-      "connection_string": "http://ct-cloud-be1:8081/nPVR/manifest"
     }
   ]
 }
