@@ -38,6 +38,7 @@ You can use it by putting dependencies inside its array.
 When the type of the dependency is **OperatingSystem** you must set the name of the expected OS in the property *os_name*, the allowed values are *Windows* and any Linux distribution. 
 
 Also, you can use the following values for the *min_version* and *max_version*:
+
 |Value                    |Correspondent Version|
 |------------------------ |-------------------- |
 |WindowsXP                |5.1                  |
