@@ -39,6 +39,7 @@ app.UseNAME(config =>
 ### Configuration Options
 
 The following configuration options are available:
+
 |Property|Default Value|Description|
 |--- |--- |--- |
 |ManifestUriPrefix|""|Prefix for the /manifest and /manifest/ui endpoint. For example, if this is set to "api/v1", the endpoints will be api/v1/manifest and api/v1/manifest/ui.|
