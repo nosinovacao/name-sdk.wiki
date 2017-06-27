@@ -39,7 +39,7 @@ When the type of the dependency is **OperatingSystem** you must set the name of 
 
 Also, you can use the following values for the *min_version* and *max_version*:
 |Value                    |Correspondent Version|
-|------------------------ |----                 |
+|------------------------ |-------------------- |
 |WindowsXP                |5.1                  |
 |WindowsXPProfessionalx64 |5.2                  |
 |WindowsServer2003        |5.2                  |
