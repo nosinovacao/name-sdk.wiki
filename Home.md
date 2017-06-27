@@ -16,7 +16,6 @@ With hundreds of services, each of them having tens of dependencies, managing an
 Problems like these usually manifest long after the deployment of services, diagnosing this kind of problems is not an easy task and may have an impact on your end-users.
 
 ## How does NAME accomplish its goals?
-NAME does this by:
 #### Providing a developer friendly dependencies definition
 Specify your dependencies in a developer friendly JSON format. Keep you existing connection settings, using built-in locators.
 
@@ -26,7 +25,7 @@ Realtime recursive dependencies health check, including minimum/maximum version 
 Optionally abort the application startup if any dependency reports an unhealthy state.
 
 #### Exposing the dependencies status
-Expose the current status of the dependencies through a manifest endpoint in a machine readable JSON format and human friendly table layout.
+Expose the current status of the dependencies through a **manifest**, provided via endpoints in machine readable JSON format and human friendly table layout.
 
 #### Registering your services in a central location
 Optionally register all your services against a central registration service, with regular health checks and manifest snapshots using the established registration interface.
