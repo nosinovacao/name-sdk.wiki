@@ -181,14 +181,12 @@ The _Overrides_ is an object property at the root of the file that allows the de
     <tr>
       <td>RegistryEndpoints</td>
       <td>
-        <pre>
-          [ 
-            "http://registry1.name.local.internal:80/api/v1",
-            "http://registry2.name.local.internal:80/api/v1",
-            "http://registry1-name:80/api/v1",
-            "http://registry2-name:80/api/v1" 
-          ]
-        </pre>
+        <pre>[ 
+  "http://registry1.name.local.internal:80/api/v1",
+  "http://registry2.name.local.internal:80/api/v1",
+  "http://registry1-name:80/api/v1",
+  "http://registry2-name:80/api/v1" 
+]</pre>
       </td>
       <td>
         This defines the ednpoints where NAME will try to register itself in a Central Registration scenario. Consider keeping this endpoints in case you add NAME to other applications. For more information check the <a href="Central-Registration">Central Registration page</a>. 
