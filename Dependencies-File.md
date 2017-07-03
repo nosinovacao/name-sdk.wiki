@@ -166,104 +166,72 @@ The *connection_string* value can be a string with the connection string. This s
 ### Overrides
 The _Overrides_ is an object property at the root of the file that allows the developer to control some NAME behaviour, unlike the other properties this values are only read from the _dependencies.json_ file once at the start of the application. The following are the properties supported:
 
-<table>
-  <tbody>
-    <tr>
-      <th>Property Name</th>
-      <th>Default Value</th>
-      <th>Description</th>
-    </tr>
-    <tr>
-      <td>RunningMode</td>
-      <td>Standard</td>
-      <td>This sets how NAME will interact with the Central Registration, supported values are *Standard*, *AnnounceDisabled*, *HeartbeatDisabled*, *BootstrapDisabled* and *NAMEDisabled*. For more information check the <a href="Central-Registration">Central Registration page</a>.</td>
-    </tr>
-    <tr>
-      <td>RegistryEndpoints</td>
-      <td>
-        <pre>[ 
+#### RunningMode:
+*Default value: Standard*
+
+ This sets how NAME will interact with the Central Registration, supported values are *Standard*, *AnnounceDisabled*, *HeartbeatDisabled*, *BootstrapDisabled* and *NAMEDisabled*. For more information check the [Central Registration page](Central-Registration).
+
+#### RegistryEndpoints:
+*Default value:*
+```json
+[ 
   "http://registry1.name.local.internal:80/api/v1",
   "http://registry2.name.local.internal:80/api/v1",
   "http://registry1-name:80/api/v1",
   "http://registry2-name:80/api/v1" 
-]</pre>
-      </td>
-      <td>
-        This defines the ednpoints where NAME will try to register itself in a Central Registration scenario. Consider keeping this endpoints in case you add NAME to other applications. For more information check the <a href="Central-Registration">Central Registration page</a>. 
-      </td>
-    </tr>
-    <tr>
-      <td>SelfHostPortRangeFirst</td>
-      <td>40500</td>
-      <td>
-        Defines the first port that will be attempted in a self-host NAME configuration. Only applicable to SelfHost packages.
-      </td>
-    </tr>
-    <tr>
-      <td>SelfHostPortRangeLast</td>
-      <td>405600</td>
-      <td>
-        Defines the last port that will be attempted in a self-host NAME configuration. Only applicable to SelfHost packages.
-      </td>
-    </tr>
-    <tr>
-      <td>ServiceDependencyMaxHops</td>
-      <td>5</td>
-      <td>
-        The maximum number of hops performed when fetching the dependencies manifests recursively.
-      </td>
-    </tr>
-    <tr>
-      <td>ConnectedDependencyShowConnectionString</td>
-      <td>true</td>
-      <td>
-        Wether the dependencies connection strings should be added to the manifest. **You should* set this to false in services exposed in the web.
-      </td>
-    </tr>
-    <tr>
-      <td>DependencyConnectTimeout</td>
-      <td>7000</td>
-      <td>
-        The timeout for connecting to a dependency.
-      </td>
-    </tr>
-    <tr>
-      <td>DependencyReadWriteTimeout</td>
-      <td>7000</td>
-      <td>
-        The timeout for reading or writing from a dependency.
-      </td>
-    </tr>
-    <tr>
-      <td>RegistryPingFrequency</td>
-      <td>00.00:05:00</td>
-      <td>
-        The frequency at which NAME will ping the Central Registration service. For more information check the <a href="Central-Registration">Central Registration page</a>. 
-      </td>
-    </tr>
-    <tr>
-      <td>RegistryReAnnounceFrequency</td>
-      <td>00.00:10:00</td>
-      <td>
-        The frequency at which NAME will reannounce the manifest to the Central Registration service. For more information check the <a href="Central-Registration">Central Registration page</a>. 
-      </td>
-    </tr>
-    <tr>
-      <td>RegistryBootstrapRetryFrequency</td>
-      <td>00.01:00:00</td>
-      <td>
-        The frequency at which NAME try to bootstrap in the Central Registration service. For more information check the <a href="Central-Registration">Central Registration page</a>. 
-      </td>
-    </tr>
-    <tr>
-      <td>RegistryBootstrapTimeout</td>
-      <td>00.00:00:05</td>
-      <td>
-        The timeout when bootstrapping in the Central Registration service. For more information check the <a href="Central-Registration">Central Registration page</a>. 
-      </td>
-    </tr>
-  </tbody>
-</table>
+]
+```
+This defines the ednpoints where NAME will try to register itself in a Central Registration scenario. Consider keeping this endpoints in case you add NAME to other applications. For more information check the [Central Registration page](Central-Registration). 
+
+#### SelfHostPortRangeFirst:
+*Default value: 40500*
+
+Defines the first port that will be attempted in a self-host NAME configuration. Only applicable to SelfHost packages.
+
+#### SelfHostPortRangeLast:
+*Default value: 40600*
+
+Defines the last port that will be attempted in a self-host NAME configuration. Only applicable to SelfHost packages.
+
+#### ServiceDependencyMaxHops:
+*Default value: 5*
+
+The maximum number of hops performed when fetching the dependencies manifests recursively.
+
+#### ConnectedDependencyShowConnectionString:
+*Default value: true*
+
+Wether the dependencies connection strings should be added to the manifest. **You should* set this to false in services exposed in the web.
+
+#### DependencyConnectTimeout:
+*Default value: 7000*
+
+The timeout for connecting to a dependency.
+
+#### DependencyReadWriteTimeout:
+*Default value: 7000*
+
+The timeout for reading or writing from a dependency.
+
+#### RegistryPingFrequency:
+*Default value: 00.00:05:00*
+
+The frequency at which NAME will ping the Central Registration service. For more information check the [Central Registration page](Central-Registration).
+
+#### RegistryReAnnounceFrequency:
+*Default value: 00.00:10:00*
+
+The frequency at which NAME will reannounce the manifest to the Central Registration service. For more information check the [Central Registration page](Central-Registration).
+
+#### RegistryBootstrapRetryFrequency:
+*Default value: 00.01:00:00*
+
+The frequency at which NAME try to bootstrap in the Central Registration service. For more information check the [Central Registration page](Central-Registration).
+
+#### RegistryBootstrapTimeout:
+*Default value: 00.00:00:05*
+
+The timeout when bootstrapping in the Central Registration service. For more information check the [Central Registration page](Central-Registration).
 
 ## Example
 ```json
