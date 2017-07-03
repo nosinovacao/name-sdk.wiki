@@ -1,9 +1,13 @@
 ## Contents
-1. [What is the dependencies file?](#what-is-dependencies-file)
+1. [What is the dependencies file?](#what-is-the-dependencies-file)
 2. [Format](#format)
-3. [Example](#example)
+    1. [Infrastructure Dependency](#infrastructure-dependency)
+    2. [Service Dependency](#service-dependency)
+    3. [connection_string](#connection-string)
+    4. [Overrides](#overrides)
+4. [Example](#example)
 
-## <a id="what-is-dependencies-file"></a> What is the dependencies file? 
+## What is the dependencies file? 
 The dependencies file is the place where the developer should declare the dependencies of the application, where to find the connection string and the minimum and maximum required versions of the dependencies.
 
 By default the file is named _dependencies.json_ and is present at the root of the application. This file should contain all the dependencies of your application.
@@ -80,7 +84,7 @@ These dependencies have the following properties:
 |name              |A string                                                |YES        |
 |connection_string |[See the connection_string chapter](#connection_string) |YES        |
 
-### connection_string
+### <a id="connection-string"></a>connection_string
 This property, present in all dependencies which require a connection string is more versatile than the other properties and can be configured in one of the following ways:
 
 #### Object with a locator property 
@@ -92,72 +96,176 @@ The possible locators and required properties can be checked in the table below.
 <table>
     <tbody>
         <tr>
-        <th>Locator Name</th>
-        <th>Required Properties</th>
-        <th colspan="1">Properties Description</th>
-        <th>Supported Platforms</th>
-        <th colspan="1">Description</th>
+          <th>Locator Name</th>
+          <th>Required Properties</th>
+          <th colspan="1">Properties Description</th>
+          <th>Supported Platforms</th>
+          <th colspan="1">Description</th>
         </tr>
         <tr>
-        <td colspan="1">ConnectionStrings</td>
-        <td colspan="1">
-            <p>key</p>
-        </td>
-        <td colspan="1">Key of the connection string</td>
-        <td colspan="1">.Net 4.5+</td>
-        <td colspan="1">Gets the connection string from the <em>ConfigurationManager.ConnectionStrings</em> collection.</td>
+          <td colspan="1">ConnectionStrings</td>
+          <td colspan="1">
+              <p>key</p>
+          </td>
+          <td colspan="1">Key of the connection string</td>
+          <td colspan="1">.Net 4.5+</td>
+          <td colspan="1">Gets the connection string from the <em>ConfigurationManager.ConnectionStrings</em> collection.</td>
         </tr>
         <tr>
-        <td rowspan="2">VSSettingsFile</td>
-        <td>section</td>
-        <td colspan="1">Section of the settings file in the Web.Config file</td>
-        <td rowspan="2">.Net 4.5+</td>
-        <td rowspan="2">Gets the connection string from a Visual Studio generated settings file.</td>
+          <td rowspan="2">VSSettingsFile</td>
+          <td>section</td>
+          <td colspan="1">Section of the settings file in the Web.Config file</td>
+          <td rowspan="2">.Net 4.5+</td>
+          <td rowspan="2">Gets the connection string from a Visual Studio generated settings file.</td>
         </tr>
         <tr>
-        <td colspan="1">key</td>
-        <td colspan="1">Name of the setting</td>
+          <td colspan="1">key</td>
+          <td colspan="1">Name of the setting</td>
         </tr>
         <tr>
-        <td>AppSettings</td>
-        <td>key</td>
-        <td colspan="1">key of the connection string</td>
-        <td>.Net 4.5+</td>
-        <td colspan="1">Gets the connection string from the <em>ConfigurationManager.AppSettings</em> collection.</td>
+          <td>AppSettings</td>
+          <td>key</td>
+          <td colspan="1">key of the connection string</td>
+          <td>.Net 4.5+</td>
+          <td colspan="1">Gets the connection string from the <em>ConfigurationManager.AppSettings</em> collection.</td>
         </tr>
         <tr>
-        <td rowspan="2">JSONPath</td>
-        <td>file</td>
-        <td colspan="1">JSON file where the connection string is.</td>
-        <td rowspan="2">
-            <p>.Net 4.5+</p>
-            <p>.Net Core</p>
-        </td>
-        <td rowspan="2">Gets the connection string from a JSON file using a JSON Path expression.</td>
+          <td rowspan="2">JSONPath</td>
+          <td>file</td>
+          <td colspan="1">JSON file where the connection string is.</td>
+          <td rowspan="2">
+              <p>.Net 4.5+</p>
+              <p>.Net Core</p>
+          </td>
+          <td rowspan="2">Gets the connection string from a JSON file using a JSON Path expression.</td>
         </tr>
         <tr>
-        <td colspan="1">expression</td>
-        <td colspan="1">JSON Path expression.</td>
+          <td colspan="1">expression</td>
+          <td colspan="1">JSON Path expression.</td>
         </tr>
         <tr>
-        <td rowspan="2">XPath</td>
-        <td colspan="1">file</td>
-        <td colspan="1">XML file where the connection string is</td>
-        <td rowspan="2">
-            <p>.Net 4.5+</p>
-            <p>.Net Core</p>
-        </td>
-        <td rowspan="2">Gets the connection string from an XML file using an XPath expression.</td>
+          <td rowspan="2">XPath</td>
+          <td colspan="1">file</td>
+          <td colspan="1">XML file where the connection string is</td>
+          <td rowspan="2">
+              <p>.Net 4.5+</p>
+              <p>.Net Core</p>
+          </td>
+          <td rowspan="2">Gets the connection string from an XML file using an XPath expression.</td>
         </tr>
         <tr>
-        <td colspan="1">expression</td>
-        <td colspan="1">XPath expression.</td>
+          <td colspan="1">expression</td>
+          <td colspan="1">XPath expression.</td>
         </tr>
     </tbody>
 </table>
 
 #### Static string
 The *connection_string* value can be a string with the connection string. This should only be used for testing purposes, using a locator is the preferred way to set the connection string.
+
+### Overrides
+The _Overrides_ is an object property at the root of the file that allows the developer to control some NAME behaviour, unlike the other properties this values are only read from the _dependencies.json_ file once at the start of the application. The following are the properties supported:
+
+<table>
+  <tbody>
+    <tr>
+      <th>Property Name</th>
+      <th>Default Value</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td>RunningMode</td>
+      <td>Standard</td>
+      <td>This sets how NAME will interact with the Central Registration, supported values are *Standard*, *AnnounceDisabled*, *HeartbeatDisabled*, *BootstrapDisabled* and *NAMEDisabled*. For more information check the <a href="Central-Registration">Central Registration page</a>.</td>
+    </tr>
+    <tr>
+      <td>RegistryEndpoints</td>
+      <td>
+        <pre>
+          [ 
+            "http://registry1.name.local.internal:80/api/v1",
+            "http://registry2.name.local.internal:80/api/v1",
+            "http://registry1-name:80/api/v1",
+            "http://registry2-name:80/api/v1" 
+          ]
+        </pre>
+      </td>
+      <td>
+        This defines the ednpoints where NAME will try to register itself in a Central Registration scenario. Consider keeping this endpoints in case you add NAME to other applications. For more information check the <a href="Central-Registration">Central Registration page</a>. 
+      </td>
+    </tr>
+    <tr>
+      <td>SelfHostPortRangeFirst</td>
+      <td>40500</td>
+      <td>
+        Defines the first port that will be attempted in a self-host NAME configuration. Only applicable to SelfHost packages.
+      </td>
+    </tr>
+    <tr>
+      <td>SelfHostPortRangeLast</td>
+      <td>405600</td>
+      <td>
+        Defines the last port that will be attempted in a self-host NAME configuration. Only applicable to SelfHost packages.
+      </td>
+    </tr>
+    <tr>
+      <td>ServiceDependencyMaxHops</td>
+      <td>5</td>
+      <td>
+        The maximum number of hops performed when fetching the dependencies manifests recursively.
+      </td>
+    </tr>
+    <tr>
+      <td>ConnectedDependencyShowConnectionString</td>
+      <td>true</td>
+      <td>
+        Wether the dependencies connection strings should be added to the manifest. **You should* set this to false in services exposed in the web.
+      </td>
+    </tr>
+    <tr>
+      <td>DependencyConnectTimeout</td>
+      <td>7000</td>
+      <td>
+        The timeout for connecting to a dependency.
+      </td>
+    </tr>
+    <tr>
+      <td>DependencyReadWriteTimeout</td>
+      <td>7000</td>
+      <td>
+        The timeout for reading or writing from a dependency.
+      </td>
+    </tr>
+    <tr>
+      <td>RegistryPingFrequency</td>
+      <td>00.00:05:00</td>
+      <td>
+        The frequency at which NAME will ping the Central Registration service. For more information check the <a href="Central-Registration">Central Registration page</a>. 
+      </td>
+    </tr>
+    <tr>
+      <td>RegistryReAnnounceFrequency</td>
+      <td>00.00:10:00</td>
+      <td>
+        The frequency at which NAME will reannounce the manifest to the Central Registration service. For more information check the <a href="Central-Registration">Central Registration page</a>. 
+      </td>
+    </tr>
+    <tr>
+      <td>RegistryBootstrapRetryFrequency</td>
+      <td>00.01:00:00</td>
+      <td>
+        The frequency at which NAME try to bootstrap in the Central Registration service. For more information check the <a href="Central-Registration">Central Registration page</a>. 
+      </td>
+    </tr>
+    <tr>
+      <td>RegistryBootstrapTimeout</td>
+      <td>00.00:00:05</td>
+      <td>
+        The timeout when bootstrapping in the Central Registration service. For more information check the <a href="Central-Registration">Central Registration page</a>. 
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## Example
 ```json
