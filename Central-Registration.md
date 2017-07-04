@@ -6,12 +6,12 @@ Simply put, the SDK does not have knowledge of central registration logic, it tr
 All the communications between the SDK and the Central Registration server are made with JSON over HTTP.
 
 ### Stages
-Central Registration in NAME consists of 3 key stages, and while each of them having its importance, they can be enabled/disabled using the [RunningMode override](#running-modes).
+Central Registration in NAME consists of 3 key stages, and while each of them has its importance, they can be enabled/disabled using the [RunningMode override](#running-modes).
 
 #### Bootstrap
 First point of contact with the server, executed only once per application lifecycle. NAME sends its information to the Registry and expects a session identifier and optional settings overrides. If this stage succeeds, the next stages will use this endpoint. This operation as a default timeout of 5 seconds, any Central Registration service should take that in mind, and keep this as a real-time operation.
 
-**Example**
+##### Example
 
 `POST http://registry1.name.local.internal:80/api/v1/registrar`
 ```json
@@ -45,7 +45,7 @@ Response: 200 OK
 #### Announce
 Stage where the manifest is updated on the server. Executed every 10 minutes, NAME uses the identifier acquired in the *Bootstrap* stage to send an updated version of the *Manifest*. If the manifest did not change since the last *Announce*, a *Ping* will be performed instead.
 
-**Example**
+##### Example
 
 `POST http://registry1.name.local.internal:80/api/v1/registrar/453c62cc-7433-406e-86f9-24d63450fa35/manifest`
 ```json
@@ -59,7 +59,7 @@ Response: 200 OK
 #### Ping
 Stage where the application sends an heartbeat to the server. Executed every 5 minutes, NAME uses the identifier acquired in the *Bootstrap* stage to perform an *HEAD* request in the server.
 
-**Example**
+##### Example
 
 `HEAD http://registry1.name.local.internal:80/api/v1/registrar/453c62cc-7433-406e-86f9-24d63450fa35/ping`
 
