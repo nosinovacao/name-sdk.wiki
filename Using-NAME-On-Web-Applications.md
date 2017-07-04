@@ -36,6 +36,9 @@ Make sure you also include the NAME.AspNetCore namespace.
 using NAME.AspNetCore;
 ```
 
+### Making Sure It Works
+To make sure that NAME was properly installed and enabled, start your application and access the `/manifest` endpoint. The response should be your manifest, with the versions of the dependencies you configured. You can also access the `/manifest/ui` endpoint to make sure the table UI is working.
+
 ### Configuration Options
 
 The following configuration options are available:

@@ -45,6 +45,9 @@ using NAME.SelfHost.HttpListener;
 using NAME.SelfHost.Kestrel;
 ```
 
+### Making Sure It Works
+To make sure that NAME was properly installed and enabled, start your application, the endpoint and port of the created web server should be printed in the console output, simply access the endpoint, the response should be your manifest, with the versions of the dependencies you configured. You can also access the `/manifest/ui` endpoint to make sure the table UI is working.
+
 ## Configuration Options
 
 The following configuration options are available:
