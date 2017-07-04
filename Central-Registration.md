@@ -16,7 +16,6 @@ First point of contact with the server, executed only once per application lifec
 `POST http://registry1.name.local.internal:80/api/v1/registrar`
 ```json
 {
-    // For future protocol negotiation, currently only 1 is a valid value.
     "SupportedProtocols": [
         1
     ],
