@@ -1,5 +1,7 @@
 Turned on by default, *Central Registration* is the **optional** mechanism in the SDK that allows an application to register itself over **HTTP** on a set of pre-established endpoints using well-established interfaces.
 
+[You can use our existing open-source Central Registration solution.](https://github.com/nosinovacao/name-registry-api) Or you can build your own based on the functioning defined here.
+
 ## How it works?
 Simply put, the SDK does not have knowledge of central registration logic, it tries to submit its information to an endpoint and keep it updated, letting the service have some control over the NAME functionalities.
 
