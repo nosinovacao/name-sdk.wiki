@@ -1,1 +1,1 @@
-Copyright © NOS Inovaçâo.
+Copyright © NOS Inovação.
