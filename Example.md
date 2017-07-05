@@ -24,7 +24,7 @@ The application is a micro-service API for handling orders in an online store. I
     {
       "type": "RabbitMq",
       "name": "rabbitmq",
-      "min_version": "2.0.0",
+      "min_version": "3.0.0",
       "max_version": "3.6.5",
       "connection_string": {
         "locator": "ConnectionStrings",
