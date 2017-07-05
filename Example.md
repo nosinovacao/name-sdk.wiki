@@ -1,6 +1,6 @@
-The following example is based on a real world application, running with .Net 4.5 on IIS, with sensitive data removed and names changed.
+The following example is based on a real world application running with .NET 4.5 on IIS, with sensitive data removed and names changed.
 
-The application is a micro-service API for handling orders in an online store, it runs only on Windows, needs MongoDB, needs RabbitMQ and has a dependency on the Users API.
+The application is a micro-service API for handling orders in an online store. It runs only on Windows, needs MongoDB, needs RabbitMQ and has a dependency on the Users API.
 
 #### Developer Configuration in `dependencies.json`:
 ```json
@@ -20,11 +20,21 @@ The application is a micro-service API for handling orders in an online store, i
         "locator": "ConnectionStrings",
         "key": "Orders.Repository"
       }
+    },
+    {
+      "type": "RabbitMq",
+      "name": "rabbitmq",
+      "min_version": "2.0.0",
+      "max_version": "3.6.5",
+      "connection_string": {
+        "locator": "ConnectionStrings",
+        "key": "RabbitMQ.Internal"
+      }
     }
   ],
   "service_dependencies": [
     {
-      "name": "Store Users API",
+      "name": "Users Store API",
       "min_version": "3.3.0",
       "max_version": "*",
       "connection_string": {
@@ -66,7 +76,7 @@ The application is a micro-service API for handling orders in an online store, i
   ],
   "service_dependencies": [
     {
-      "name": "Store Users API",
+      "name": "Users Store API",
       "version": "3.4.1",
       "min_version": "3.3.0",
       "max_version": "*",
@@ -91,6 +101,8 @@ The application is a micro-service API for handling orders in an online store, i
   ]
 }
 ```
+
+Notice the recursive nature of NAME, where it found that the **Users Store API** has a NAME endpoint and brought that app's manifest along with that app's validation. This allows for a deep-dive into the infrastructure and dependencies trees, for a wide view of the status of all your apps' ecosystem.
 
 #### Generated Table in `/manifest/ui`
 ![Example table from /manifest/ui](images/Example-Manifest-UI.png)
