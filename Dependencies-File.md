@@ -26,7 +26,7 @@ These dependencies have the following properties:
 |--- |--- |--- |
 |type|<ul><li>OperatingSystem</li><li>MongoDb</li><li>RabbitMq</li><li>SqlServer</li></ul>|YES|
 |min_version|<ul><li>*X*</li><li>*X.Y*</li><li>*X.Y.Z*</li></ul>|YES|
-|max_version|<ul><li>X</li><li>*X.Y*</li><li>*X.Y.Z*</li><li>X.Y.*</li><li>X.*</li><li>*</li></ul>|YES|
+|max_version|<ul><li>X</li><li>*X.Y*</li><li>*X.Y.Z*</li><li>X.Y.&#42;</li><li>X.&#42;</li><li>*</li></ul>|YES|
 |name|A string|NO|
 |connection_string|[See the connection_string chapter](#connection_string)|YES (except for the OperatingSystem type)|
 
@@ -80,7 +80,7 @@ These dependencies have the following properties:
 |Property Name     |Allowed Values                                          |Is Required|
 |----------------  |------------------------------------------------------- |---------- |
 |min_version       |<ul><li>X</li><li>*X.Y*</li><li>*X.Y.Z*</li></ul>           |YES        |
-|max_version       |<ul><li>X</li><li>*X.Y*</li><li>*X.Y.Z*</li><li>X.Y.*</li><li>X.*</li><li>*</li></ul> |YES        |
+|max_version       |<ul><li>X</li><li>*X.Y*</li><li>*X.Y.Z*</li><li>X.Y.&#42;</li><li>X.&#42;</li><li>*</li></ul> |YES        |
 |name              |A string                                                |YES        |
 |connection_string |[See the connection_string chapter](#connection_string) |YES        |
 
